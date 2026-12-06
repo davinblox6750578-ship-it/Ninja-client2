@@ -1,6 +1,7 @@
 name: build
 
 on:
+  push:
   workflow_dispatch:
 
 jobs:
@@ -9,8 +10,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extrair zip
-        run: unzip -q Boots-FPS-plus-fix.zip -d projeto
+      - name: Preparar projeto
+        run: |
+          if [ -f Boots-FPS-plus-fix.zip ]; then
+            unzip -q Boots-FPS-plus-fix.zip -d projeto
+          else
+            mkdir projeto
+            tar --exclude=./projeto --exclude=./.git -cf - . | tar -xf - -C projeto
+          fi
 
       - uses: actions/setup-java@v4
         with:
