@@ -18,6 +18,16 @@ jobs:
             mkdir projeto
             tar --exclude=./projeto --exclude=./.git -cf - . | tar -xf - -C projeto
           fi
+          cat > projeto/settings.gradle << 'EOF'
+          pluginManagement {
+              repositories {
+                  maven { url = 'https://maven.fabricmc.net/' }
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          rootProject.name = 'Boots-FPS-plus'
+          EOF
 
       - uses: actions/setup-java@v4
         with:
